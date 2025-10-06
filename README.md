@@ -47,3 +47,64 @@ Create `.env` files in both backend and frontend directories:
 PEXELS_API_KEY=your_pexels_key
 OPENAI_API_KEY=your_openai_key
 ELEVENLABS_API_KEY=your_elevenlabs_key
+
+
+**Frontend `.env.local`:**
+NEXT_PUBLIC_API_URL=http://localhost:8000
+
+
+### 5. Run Development Servers
+
+Terminal 1 (Backend):
+cd backend
+python -m app.main
+
+
+Terminal 2 (Frontend):
+cd frontend
+npm run dev
+
+
+Visit `http://localhost:3000` to access the application.
+
+## 📁 Project Structure
+
+ai-video-generator/
+├── backend/ # Python FastAPI server
+│ ├── app/
+│ │ ├── api/ # API routes
+│ │ ├── services/ # Business logic
+│ │ └── models/ # Data models
+├── frontend/ # Next.js React app
+│ ├── src/
+│ │ ├── app/ # App router pages
+│ │ ├── components/ # UI components
+│ │ └── lib/ # Utilities
+└── README.md
+
+
+
+## 🔧 API Endpoints
+
+- `POST /api/v1/video/generate` - Generate video from prompt
+- `GET /api/v1/video/download/{filename}` - Download generated video
+- `GET /api/v1/video/status` - Check service status
+
+## 🛠️ Tech Stack
+
+**Frontend:**
+- Next.js 14 with TypeScript
+- Tailwind CSS for styling
+- React Hook Form for form management
+- Axios for API communication
+
+**Backend:**
+- FastAPI (Python)
+- OpenAI GPT for prompt analysis
+- ElevenLabs for voice synthesis  
+- MoviePy for video processing
+- Pexels API for stock footage
+
+## 📝 License
+
+MIT License - see LICENSE file for details.

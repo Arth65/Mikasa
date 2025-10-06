@@ -1,9 +1,10 @@
+import os
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-import os
-from dotenv import load_dotenv
+
 import uvicorn
 
 from .api.video_routes import router as video_router
